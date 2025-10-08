@@ -1,182 +1,291 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PAT Cargo VAD LLC</title>
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            color: #333;
-        }
-        nav {
-            background: #000;
-            color: #fff;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 30px;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        nav .logo {
-            font-size: 24px;
-            font-weight: bold;
-        }
-        nav ul {
-            list-style: none;
-            display: flex;
-            margin: 0;
-            padding: 0;
-        }
-        nav ul li {
-            margin: 0 15px;
-        }
-        nav ul li a {
-            color: #fff;
-            text-decoration: none;
-            font-size: 16px;
-        }
-        .hero {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            padding: 80px 20px;
-            background: #111;
-            color: #fff;
-            min-height: 100vh;
-            animation: fadeIn 2s ease-in-out;
-        }
-        .hero-text {
-            max-width: 500px;
-            padding: 20px;
-            animation: slideInLeft 1.5s ease;
-        }
-        .hero-text h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-        }
-        .hero-text p {
-            font-size: 18px;
-            line-height: 1.6;
-        }
-        .hero-img img {
-            max-width: 400px;
-            width: 100%;
-            border-radius: 10px;
-            animation: slideInRight 1.5s ease;
-        }
-        .section {
-            padding: 60px 20px;
-            text-align: center;
-            max-width: 900px;
-            margin: 0 auto;
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 1s ease;
-        }
-        .section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .section h2 {
-            font-size: 32px;
-            margin-bottom: 20px;
-        }
-        .section p {
-            font-size: 18px;
-            line-height: 1.8;
-            color: #555;
-        }
-        .contact {
-            background: #e9e9e9;
-            padding: 60px 20px;
-        }
-        footer {
-            background: #000;
-            color: #fff;
-            text-align: center;
-            padding: 20px;
-            font-size: 14px;
-        }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light">
+  <title>XINGXING MA LLC — Home & Move‑Out Cleaning in Antioch, CA</title>
+  <meta name="description" content="House & apartment cleaning, deep clean, move‑in/move‑out, and short‑term rental turnovers across Antioch & East Bay. Email info@urivorak.shop • 762 386 0976.">
+  <link rel="canonical" href="https://www.example.com/" />
+  <meta property="og:title" content="XINGXING MA LLC — Home Cleaning">
+  <meta property="og:description" content="Sparkling homes, zero stress. Eco‑friendly options · Licensed & insured · 100% satisfaction guarantee.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://img.grouponcdn.com/bynder/3guj8uqD9v1aA96uzFTSEzdQKXMh/3g-2048x1229/v1/t2001x1212.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='%2322c55e'/><stop offset='1' stop-color='%2306b6d4'/></linearGradient></defs><rect width='100' height='100' rx='20' fill='url(%23g)'/><path d='M28 60l14 12 32-40' stroke='%23fff' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
+  <style>
+    :root{
+      --ink:#0f172a;           /* text */
+      --bg:#f8fafc;            /* page */
+      --brand:#22c55e;         /* green */
+      --brand-2:#06b6d4;       /* teal */
+      --panel:#ffffff;         /* cards */
+      --border:#e2e8f0;        /* borders */
+      --muted:#475569;         /* supporting text */
+      --shadow:0 10px 30px rgba(2,8,23,.08);
+      --max:1160px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 20% -10%, #e8fff5 0%, transparent 45%), radial-gradient(1000px 500px at 120% 20%, #e6f7fb 0%, transparent 55%), var(--bg);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max);margin:0 auto;padding:24px}
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes slideInLeft {
-            from { transform: translateX(-50px); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-        @keyframes slideInRight {
-            from { transform: translateX(50px); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-    </style>
+    /* NAV (pill buttons, light theme) */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:900;letter-spacing:.2px;background:linear-gradient(120deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .menu{display:flex;gap:8px}
+    .menu a{padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:#fff;transition:all .2s ease}
+    .menu a:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+
+    /* HERO (very different from the dark retail site) */
+    .hero{position:relative;min-height:72vh;display:grid;place-items:center;text-align:center;overflow:hidden}
+    .hero h1{font-size:clamp(34px,6vw,60px);margin:0 0 12px;font-weight:900}
+    .subtitle{opacity:.9;font-size:clamp(14px,2.2vw,18px);margin:0 0 18px;color:var(--muted)}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow);font-weight:700}
+    .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+    .btn{display:inline-block;padding:12px 20px;border-radius:12px;font-weight:800}
+    .btn-primary{background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;box-shadow:var(--shadow)}
+    .btn-ghost{background:#fff;border:1px solid var(--border)}
+
+    /* Sections */
+    section{padding:64px 0}
+    .section-title{font-size:26px;font-weight:900;margin:0 0 10px;background:linear-gradient(120deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .muted{color:var(--muted)}
+
+    /* Services grid */
+    .grid{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+    .card h3{margin:0 0 6px}
+
+    /* Pricing */
+    .pricing{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+    .price{background:#fff;border:2px solid #c7f9d0;border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+    .price h3{margin:0 0 8px}
+    .price strong{font-size:30px}
+    .price ul{padding-left:18px;margin:10px 0}
+
+    /* Gallery */
+    .gallery{display:grid;gap:14px;grid-template-columns:repeat(4,1fr)}
+    .shot{overflow:hidden;border-radius:14px;background:#eef2f7;border:1px solid var(--border)}
+    .shot img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block;transform:scale(1.02);transition:transform .45s ease}
+    .shot:hover img{transform:scale(1.06)}
+
+    /* Contact */
+    .contact-grid{display:grid;gap:18px;grid-template-columns:1.1fr .9fr}
+    .list{list-style:none;margin:0;padding:0}
+    .list li{padding:8px 0;border-bottom:1px dashed var(--border)}
+    input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);outline:none;background:#fff}
+    input:focus,textarea:focus,select:focus{border-color:#86efac;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+    textarea{min-height:120px;resize:vertical}
+    .btn-send{margin-top:10px;padding:12px 16px;border-radius:12px;font-weight:800;background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;border:0;box-shadow:var(--shadow);cursor:pointer}
+    iframe{width:100%;height:360px;border:0;border-radius:14px}
+
+    footer{padding:28px 0;text-align:center;color:var(--muted);border-top:1px solid var(--border)}
+
+    @media (max-width:1020px){
+      .grid{grid-template-columns:1fr 1fr}
+      .pricing{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr 1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .menu{display:none}
+    }
+  </style>
 </head>
 <body>
 
-    <nav>
-        <div class="logo">PAT Cargo VAD LLC</div>
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+<!-- NAV -->
+<div class="nav" role="navigation" aria-label="Primary">
+  <div class="container nav-wrap">
+    <div class="brand">XINGXING MA LLC</div>
+    <nav class="menu">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Quote</a>
     </nav>
+  </div>
+</div>
 
-    <div class="hero" id="home">
-        <div class="hero-text">
-            <h1>PAT Cargo VAD LLC</h1>
-            <p>Your trusted partner in transportation and warehousing. We provide reliable cargo services and storage solutions to meet your business needs with efficiency and care.</p>
-        </div>
-        <div class="hero-img">
-            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=934&q=80" alt="Cargo Services">
-        </div>
+<!-- HERO -->
+<header class="hero" role="banner">
+  <div class="container">
+    <h1>Sparkling homes, zero stress.</h1>
+    <p class="subtitle">Professional house & apartment cleaning across Antioch and the East Bay. Eco‑friendly options · Licensed & insured · Satisfaction guaranteed.</p>
+    <div class="badges" aria-label="Highlights">
+      <span class="badge">🧽 Deep & Standard</span>
+      <span class="badge">🚚 Move‑in / Move‑out</span>
+      <span class="badge">🏠 Airbnb turnovers</span>
+      <span class="badge">🌿 Eco products on request</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="#contact">Get a Free Quote</a>
+      <a class="btn btn-ghost" href="tel:7623860976">Call 762 386 0976</a>
+      <a class="btn btn-ghost" href="mailto:info@urivorak.shop">info@urivorak.shop</a>
+    </div>
+  </div>
+</header>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <h2 class="section-title">What we clean</h2>
+    <p class="muted">All supplies included. Add‑ons available at checkout.</p>
+    <div class="grid">
+      <div class="card"><h3>Standard Clean</h3><p>Kitchen, bathrooms, common areas, and bedrooms. Dust, wipe, vacuum, mop.</p></div>
+      <div class="card"><h3>Deep Clean</h3><p>Baseboards, window sills, extra scrubbing, grime removal, detailed kitchen & bath.</p></div>
+      <div class="card"><h3>Move‑in / Move‑out</h3><p>Inside cabinets, fridge, and oven; fixtures; closets; ready‑to‑show results.</p></div>
+      <div class="card"><h3>Turnovers</h3><p>Short‑term rental resets: linen change, consumables restock, photo checklists.</p></div>
+      <div class="card"><h3>Add‑ons</h3><p>Windows (interior), inside oven/fridge, laundry, garage sweep, balcony/patio.</p></div>
+      <div class="card"><h3>Small Offices</h3><p>Reception, workstations, restrooms, kitchenette. After‑hours available.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" aria-label="Pricing">
+  <div class="container">
+    <h2 class="section-title">Simple pricing</h2>
+    <p class="muted">Transparent rates — final price depends on home size & condition.</p>
+    <div class="pricing">
+      <div class="price">
+        <h3>Standard</h3>
+        <strong>$119+</strong>
+        <ul>
+          <li>Studio / 1 bed starting price</li>
+          <li>Supplies & equipment included</li>
+          <li>Pet‑friendly</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">Book standard</a>
+      </div>
+      <div class="price" style="border-color:#bae6fd">
+        <h3>Deep Clean</h3>
+        <strong>$189+</strong>
+        <ul>
+          <li>Best for first‑time or seasonal clean</li>
+          <li>Detailed kitchen & bath</li>
+          <li>Baseboards & high‑touch areas</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">Book deep clean</a>
+      </div>
+      <div class="price" style="border-color:#fecdd3">
+        <h3>Move‑out</h3>
+        <strong>$249+</strong>
+        <ul>
+          <li>Inside appliances & cabinets</li>
+          <li>Closets & fixtures</li>
+          <li>Ready for keys‑back</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">Book move‑out</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <h2 class="section-title">Gallery</h2>
+    <p class="muted">On the job — before & afters, tools, and team.</p>
+    <div class="gallery" style="margin-top:12px">
+      <figure class="shot"><img loading="lazy" src="https://img.grouponcdn.com/bynder/3guj8uqD9v1aA96uzFTSEzdQKXMh/3g-2048x1229/v1/t2001x1212.webp" alt="Clean living room with fresh finishes"></figure>
+      <figure class="shot"><img loading="lazy" src="https://avatars.mds.yandex.net/i?id=80af56fca66710f3286804e46ffd35b993411909-4949243-images-thumbs&n=13" alt="Team cleaning kitchen surfaces"></figure>
+      <figure class="shot"><img loading="lazy" src="https://avatars.mds.yandex.net/i?id=882f29c3e3f917eb2a309d4166c8128c7b6d24a3-5885439-images-thumbs&n=13" alt="Wiping glass & windows"></figure>
+      <figure class="shot"><img loading="lazy" src="https://www.housesumo.com/wp-content/uploads/2023/07/Professional-vs-DIY-End-of-Lease-Cleaning-jpg.webp" alt="Move‑out cleaning checklist"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Get your free quote</h2>
+    <div class="contact-grid" style="margin-top:10px">
+      <div class="card">
+        <ul class="list">
+          <li><strong>Company:</strong> XINGXING MA LLC</li>
+          <li><strong>Email:</strong> <a href="mailto:info@urivorak.shop">info@urivorak.shop</a></li>
+          <li><strong>Phone:</strong> <a href="tel:7623860976">762 386 0976</a></li>
+          <li><strong>Address:</strong> 2213 Lemontree Way Unit 1, Antioch, CA 94509‑3329, USA</li>
+          <li><strong>Service area:</strong> Antioch · Pittsburg · Brentwood · Oakley · East Bay</li>
+          <li><strong>Guarantee:</strong> If you’re not happy, we’ll come back to make it right.</li>
+        </ul>
+        <button class="btn-send" onclick="window.location.href='mailto:info@urivorak.shop'">Email us</button>
+      </div>
+      <div class="card">
+        <form id="quote" onsubmit="event.preventDefault();
+          const get=(id)=>encodeURIComponent(document.getElementById(id).value||'');
+          const body=`Name: ${get('name')}\nPhone: ${get('phone')}\nAddress: ${get('addr')}\nPreferred date: ${get('date')}\nService: ${get('svc')}\nBeds/Baths: ${get('bb')}\nNotes: ${get('msg')}`;
+          window.location.href='mailto:info@urivorak.shop?subject=Cleaning%20Quote%20Request&body='+body;">
+          <input id="name" type="text" placeholder="Your Name" required />
+          <input id="phone" type="tel" placeholder="Phone" />
+          <input id="addr" type="text" placeholder="Service Address" />
+          <input id="date" type="date" />
+          <select id="svc" aria-label="Service">
+            <option value="Standard">Standard Clean</option>
+            <option value="Deep Clean">Deep Clean</option>
+            <option value="Move-out">Move‑in / Move‑out</option>
+            <option value="Turnover">Airbnb Turnover</option>
+            <option value="Office">Small Office</option>
+          </select>
+          <input id="bb" type="text" placeholder="Bedrooms / Bathrooms" />
+          <textarea id="msg" placeholder="Pets? Parking? Special requests (inside oven/fridge, windows, etc.)"></textarea>
+          <button type="submit" class="btn-send">Request Quote</button>
+        </form>
+      </div>
     </div>
 
-    <div class="section" id="about">
-        <h2>About Us</h2>
-        <p>PAT Cargo VAD LLC is a Domestic LLC based in Arizona, offering specialized services in transportation and warehousing. With a focus on reliability and customer satisfaction, we have been serving businesses since 2021.</p>
-        <p><strong>Registered Address:</strong><br>
-        2902 W Sweetwater Ave, Apt 2190, Phoenix, AZ 85029, United States</p>
+    <div class="container" style="padding-top:14px">
+      <iframe
+        src="https://www.google.com/maps?q=2213+Lemontree+Way+Unit+1,+Antioch,+CA+94509&output=embed"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map — XINGXING MA LLC">
+      </iframe>
     </div>
+  </div>
+</section>
 
-    <div class="section contact" id="contact">
-        <h2>Contact Us</h2>
-        <p><strong>Email:</strong> <a href="mailto:contact@patcargovadllc.click">contact@patcargovadllc.click</a></p>
-        <p><strong>Agent Address:</strong><br>
-        2902 W Sweetwater Ave, Apt 2190, Phoenix, AZ 85029, United States</p>
-    </div>
+<footer>
+  <div class="container">© <span id="year"></span> XINGXING MA LLC — All rights reserved.</div>
+</footer>
 
-    <footer>
-        &copy; 2025 PAT Cargo VAD LLC. All rights reserved.
-    </footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // Accessible skip link
+  (function(){
+    const skip=document.createElement('a');
+    skip.href='#contact'; skip.textContent='Skip to quote';
+    skip.style.cssText='position:absolute;left:-9999px;top:0;background:#000;color:#fff;padding:8px;border-radius:8px;z-index:9999';
+    skip.onfocus=()=>{skip.style.left='8px'}; skip.onblur=()=>{skip.style.left='-9999px'}; document.body.prepend(skip);
+  })();
+</script>
 
-    <script>
-        // Intersection Observer for fade-in effect
-        const sections = document.querySelectorAll('.section');
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, {
-            threshold: 0.1
-        });
-
-        sections.forEach(section => {
-            observer.observe(section);
-        });
-    </script>
-
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "XINGXING MA LLC",
+  "image": [
+    "https://img.grouponcdn.com/bynder/3guj8uqD9v1aA96uzFTSEzdQKXMh/3g-2048x1229/v1/t2001x1212.webp",
+    "https://www.housesumo.com/wp-content/uploads/2023/07/Professional-vs-DIY-End-of-Lease-Cleaning-jpg.webp"
+  ],
+  "email": "info@urivorak.shop",
+  "telephone": "7623860976",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2213 Lemontree Way Unit 1",
+    "addressLocality": "Antioch",
+    "addressRegion": "CA",
+    "postalCode": "94509-3329",
+    "addressCountry": "US"
+  },
+  "areaServed": "Contra Costa County, East Bay",
+  "url": "https://www.example.com/",
+  "description": "House & apartment cleaning: standard, deep, move-in/move-out, short-term rental turnovers.",
+  "openingHours": "Mo,Tu,We,Th,Fr,Sa 08:00-18:00"
+}
+</script>
 </body>
 </html>
